@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Embedded Firmware Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --chip-green: #00ff41;
+            --matrix-green: #00ff00;
+            --terminal-green: #39ff14;
+            --cyber-orange: #ff6b35;
+            --deep-black: #0d0208;
+            --dark-gray: #1a1423;
+            --mid-gray: #2d2635;
+            --accent-amber: #ffba08;
+            --grid-color: rgba(0, 255, 65, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--deep-black);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Enhanced Animated Motherboard Background with brighter lines */
+        .circuit-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.45;
+            background-color: var(--deep-black);
+            background-image: 
+                /* Main circuit traces - horizontal (brighter) */
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 38px,
+                    rgba(0, 255, 65, 0.25) 38px,
+                    rgba(0, 255, 65, 0.25) 39px,
+                    transparent 39px,
+                    transparent 76px
+                ),
+                /* Main circuit traces - vertical (brighter) */
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 38px,
+                    rgba(0, 255, 65, 0.25) 38px,
+                    rgba(0, 255, 65, 0.25) 39px,
+                    transparent 39px,
+                    transparent 76px
+                ),
+                /* Secondary traces - diagonal (enhanced) */
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 52px,
+                    rgba(0, 255, 65, 0.15) 52px,
+                    rgba(0, 255, 65, 0.15) 53px,
+                    transparent 53px,
+                    transparent 104px
+                ),
+                /* Tertiary traces - diagonal opposite (enhanced) */
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 52px,
+                    rgba(0, 255, 65, 0.12) 52px,
+                    rgba(0, 255, 65, 0.12) 53px,
+                    transparent 53px,
+                    transparent 104px
+                ),
+                /* Large component pads (brighter) */
+                radial-gradient(circle at 18% 25%, rgba(0, 255, 65, 0.45) 4px, transparent 4px),
+                radial-gradient(circle at 45% 55%, rgba(0, 255, 65, 0.45) 4px, transparent 4px),
+                radial-gradient(circle at 78% 35%, rgba(0, 255, 65, 0.45) 4px, transparent 4px),
+                radial-gradient(circle at 28% 75%, rgba(0, 255, 65, 0.45) 4px, transparent 4px),
+                radial-gradient(circle at 68% 18%, rgba(0, 255, 65, 0.45) 4px, transparent 4px),
+                radial-gradient(circle at 85% 82%, rgba(0, 255, 65, 0.45) 4px, transparent 4px);
+            background-size: 
+                76px 76px,
+                76px 76px,
+                104px 104px,
+                104px 104px,
+                220px 220px,
+                280px 280px,
+                240px 240px,
+                300px 300px,
+                260px 260px,
+                320px 320px;
+            animation: motherboardScroll 35s linear infinite;
+        }
+
+        .circuit-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                /* IC chip footprints */
+                linear-gradient(rgba(0, 255, 65, 0.12) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.12) 2px, transparent 2px),
+                /* SMD resistor patterns */
+                repeating-linear-gradient(
+                    15deg,
+                    transparent,
+                    transparent 18px,
+                    rgba(255, 107, 53, 0.15) 18px,
+                    rgba(255, 107, 53, 0.15) 20px,
+                    transparent 20px,
+                    transparent 36px
+                );
+            background-size: 
+                45px 45px,
+                45px 45px,
+                120px 120px;
+            background-position: 
+                12px 12px,
+                12px 12px,
+                30px 30px;
+            opacity: 0.4;
+        }
+
+        .circuit-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Capacitor and solder points with varied sizes */
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(255, 186, 8, 0.25) 4px, transparent 4px),
+                radial-gradient(circle at 33% 42%, rgba(255, 186, 8, 0.3) 5px, transparent 5px),
+                radial-gradient(circle at 62% 28%, rgba(255, 186, 8, 0.25) 4px, transparent 4px),
+                radial-gradient(circle at 82% 62%, rgba(255, 186, 8, 0.35) 6px, transparent 6px),
+                radial-gradient(circle at 42% 82%, rgba(255, 186, 8, 0.3) 5px, transparent 5px),
+                radial-gradient(circle at 72% 72%, rgba(255, 186, 8, 0.25) 4px, transparent 4px),
+                /* Silver solder pads */
+                radial-gradient(circle at 55% 15%, rgba(200, 200, 200, 0.2) 2px, transparent 2px),
+                radial-gradient(circle at 88% 45%, rgba(200, 200, 200, 0.2) 2px, transparent 2px),
+                radial-gradient(circle at 22% 58%, rgba(200, 200, 200, 0.2) 2px, transparent 2px);
+            background-size: 
+                340px 340px,
+                300px 300px,
+                360px 360px,
+                280px 280px,
+                380px 380px,
+                320px 320px,
+                200px 200px,
+                240px 240px,
+                220px 220px;
+            opacity: 0.6;
+        }
+
+        @keyframes motherboardScroll {
+            0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+            100% { background-position: 76px 76px, 76px 76px, 104px 104px, 104px 104px, 220px 220px, 280px 280px, 240px 240px, 300px 300px, 260px 260px, 320px 320px; }
+        }
+
+        @keyframes gridScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        /* Enhanced Embedded system glow effect with brighter lines */
+        .glow-line {
+            position: fixed;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                var(--chip-green) 45%, 
+                var(--terminal-green) 50%,
+                var(--chip-green) 55%,
+                transparent 100%);
+            opacity: 0.8;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 1;
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.8), 0 0 50px rgba(0, 255, 65, 0.4);
+        }
+
+        .glow-line:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .glow-line:nth-child(2) { left: 45%; animation-delay: 0.7s; }
+        .glow-line:nth-child(3) { left: 75%; animation-delay: 1.4s; }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.4; 
+                box-shadow: 0 0 15px rgba(0, 255, 65, 0.6), 0 0 30px rgba(0, 255, 65, 0.3); 
+            }
+            50% { 
+                opacity: 1; 
+                box-shadow: 0 0 40px rgba(0, 255, 65, 1), 0 0 80px rgba(0, 255, 65, 0.7), 0 0 120px rgba(0, 255, 65, 0.4); 
+            }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header/Navigation */
+        header {
+            padding: 2rem 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 20, 35, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 2px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--chip-green), var(--terminal-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40%;
+            height: 2px;
+            background: var(--chip-green);
+            box-shadow: 0 0 10px var(--chip-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--chip-green);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--chip-green);
+        }
+
+        .nav-links a:hover {
+            color: var(--chip-green);
+            text-shadow: 0 0 10px var(--chip-green);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, var(--chip-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-text .name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.2rem;
+            color: var(--terminal-green);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: slideInLeft 1s ease-out 0.1s backwards;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.8rem;
+            color: var(--terminal-green);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            animation: slideInLeft 1s ease-out 0.2s backwards;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: slideInLeft 1s ease-out 0.4s backwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: slideInLeft 1s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--chip-green);
+            color: var(--deep-black);
+            border-color: var(--chip-green);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--chip-green);
+            border-color: var(--chip-green);
+        }
+
+        .btn-secondary:hover {
+            background: var(--chip-green);
+            color: var(--deep-black);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            animation: fadeInScale 1s ease-out 0.3s backwards;
+        }
+
+        /* Add PCB reference designators */
+        .hero-visual::before {
+            content: 'U1 C1 C2 R1 R2 R3 Q1 D1 L1';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 8px;
+            z-index: 1;
+        }
+
+        .hero-visual::after {
+            content: 'Rev 2.1 | 2026';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 1;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+       .circuit-board {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--chip-green);
+    border-radius: 12px;
+    padding: 2rem;
+    overflow: hidden;
+
+    /* Motherboard paths INSIDE right element */
+    background-color: var(--deep-black);
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 38px,
+            rgba(0, 255, 65, 0.15) 38px,
+            rgba(0, 255, 65, 0.15) 39px,
+            transparent 39px,
+            transparent 76px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 38px,
+            rgba(0, 255, 65, 0.15) 38px,
+            rgba(0, 255, 65, 0.15) 39px,
+            transparent 39px,
+            transparent 76px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 52px,
+            rgba(0, 255, 65, 0.08) 52px,
+            rgba(0, 255, 65, 0.08) 53px,
+            transparent 53px,
+            transparent 104px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 52px,
+            rgba(0, 255, 65, 0.06) 52px,
+            rgba(0, 255, 65, 0.06) 53px,
+            transparent 53px,
+            transparent 104px
+        );
+    background-size: 76px 76px, 76px 76px, 104px 104px, 104px 104px;
+
+    box-shadow: 
+        0 0 50px rgba(0, 255, 65, 0.3),
+        inset 0 0 80px rgba(0, 0, 0, 0.5),
+        inset 0 0 40px rgba(0, 255, 65, 0.05);
+}
+
+        /* Enhanced circuit traces with realistic copper appearance */
+        .circuit-trace {
+            position: absolute;
+            background: 
+                linear-gradient(90deg, 
+                    rgba(255, 215, 0, 0.9),    /* Gold/copper color */
+                    rgba(210, 180, 140, 0.95), /* Bronze */
+                    rgba(184, 134, 11, 0.9)),  /* Darker copper */
+                linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.3),
+                    transparent,
+                    transparent,
+                    rgba(255, 255, 255, 0.3));
+            background-blend-mode: overlay, normal;
+            height: 3px;
+            box-shadow: 
+                0 0 8px rgba(255, 215, 0, 0.8),     /* Copper glow */
+                0 1px 2px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+            border-radius: 1.5px;
+            z-index: 3;
+            animation: traceFlow 4s ease-in-out infinite;
+            border: 1px solid rgba(139, 69, 19, 0.6); /* Copper border */
+        }
+
+        /* Additional chip components */
+        .chip.power-mgmt {
+            width: 60px;
+            height: 35px;
+            top: 25%;
+            left: 12%;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.9), rgba(200, 80, 40, 0.95));
+            border-color: var(--cyber-orange);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            color: var(--cyber-orange);
+            filter: drop-shadow(0 0 8px var(--cyber-orange));
+        }
+
+        .chip.eeprom {
+            width: 55px;
+            height: 35px;
+            top: 22%;
+            right: 12%;
+            background: linear-gradient(135deg, rgba(57, 255, 20, 0.9), rgba(30, 150, 10, 0.95));
+            border-color: var(--terminal-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+            color: var(--terminal-green);
+            filter: drop-shadow(0 0 8px var(--terminal-green));
+        }
+
+        .chip.op-amp {
+            width: 45px;
+            height: 45px;
+            top: 65%;
+            left: 15%;
+            background: linear-gradient(135deg, rgba(100, 100, 100, 0.9), rgba(60, 60, 60, 0.95));
+            border-color: rgba(200, 200, 200, 0.8);
+            box-shadow: 0 0 15px rgba(200, 200, 200, 0.4);
+            color: rgba(200, 200, 200, 0.9);
+        }
+
+        .chip.adc {
+            width: 50px;
+            height: 30px;
+            bottom: 25%;
+            left: 15%;
+            background: linear-gradient(135deg, rgba(0, 150, 255, 0.9), rgba(0, 100, 180, 0.95));
+            border-color: rgba(0, 150, 255, 0.8);
+            box-shadow: 0 0 18px rgba(0, 150, 255, 0.5);
+            color: rgba(0, 150, 255, 0.9);
+            filter: drop-shadow(0 0 8px rgba(0, 150, 255, 0.8));
+        }
+
+        .chip.dac {
+            width: 50px;
+            height: 30px;
+            top: 68%;
+            right: 15%;
+            background: linear-gradient(135deg, rgba(150, 0, 255, 0.9), rgba(100, 0, 180, 0.95));
+            border-color: rgba(150, 0, 255, 0.8);
+            box-shadow: 0 0 18px rgba(150, 0, 255, 0.5);
+            color: rgba(150, 0, 255, 0.9);
+            filter: drop-shadow(0 0 8px rgba(150, 0, 255, 0.8));
+        }
+
+        .chip.level-shifter {
+            width: 40px;
+            height: 25px;
+            bottom: 65%;
+            right: 12%;
+            background: linear-gradient(135deg, rgba(255, 200, 0, 0.9), rgba(200, 150, 0, 0.95));
+            border-color: var(--accent-amber);
+            box-shadow: 0 0 15px rgba(255, 200, 0, 0.5);
+            color: var(--accent-amber);
+            filter: drop-shadow(0 0 8px var(--accent-amber));
+        }
+
+        .chip.mosfet-driver {
+            width: 55px;
+            height: 35px;
+            top: 75%;
+            left: 45%;
+            background: linear-gradient(135deg, rgba(255, 50, 50, 0.9), rgba(180, 30, 30, 0.95));
+            border-color: rgba(255, 50, 50, 0.8);
+            box-shadow: 0 0 20px rgba(255, 50, 50, 0.5);
+            color: rgba(255, 50, 50, 0.9);
+            filter: drop-shadow(0 0 8px rgba(255, 50, 50, 0.8));
+        }
+
+        .chip.voltage-ref {
+            width: 35px;
+            height: 25px;
+            bottom: 75%;
+            right: 45%;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.9), rgba(70, 150, 200, 0.95));
+            border-color: rgba(100, 200, 255, 0.8);
+            box-shadow: 0 0 15px rgba(100, 200, 255, 0.5);
+            color: rgba(100, 200, 255, 0.9);
+            filter: drop-shadow(0 0 8px rgba(100, 200, 255, 0.8));
+        }
+
+        /* SMD Components */
+        .smd-resistor {
+            position: absolute;
+            width: 18px;
+            height: 10px;
+            background: linear-gradient(90deg, 
+                rgba(100, 100, 100, 0.9) 0%, 
+                rgba(50, 50, 50, 0.95) 20%,
+                rgba(50, 50, 50, 0.95) 80%,
+                rgba(100, 100, 100, 0.9) 100%);
+            border-radius: 1px;
+            box-shadow: 0 0 8px rgba(200, 200, 200, 0.3);
+            animation: componentGlow 3s ease-in-out infinite;
+        }
+
+        .smd-resistor::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, 
+                rgba(200, 200, 200, 0.8) 0%, 
+                transparent 25%, 
+                transparent 75%, 
+                rgba(200, 200, 200, 0.8) 100%);
+        }
+
+        .smd-capacitor {
+            position: absolute;
+            width: 16px;
+            height: 12px;
+            background: linear-gradient(90deg, rgba(150, 100, 50, 0.9), rgba(180, 130, 70, 0.9));
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 186, 8, 0.4);
+            animation: componentGlow 3s ease-in-out infinite 0.5s;
+        }
+
+        .smd-inductor {
+            position: absolute;
+            width: 20px;
+            height: 14px;
+            background: linear-gradient(180deg, 
+                rgba(100, 150, 200, 0.9), 
+                rgba(70, 120, 170, 0.95));
+            border-radius: 3px;
+            box-shadow: 0 0 12px rgba(100, 150, 200, 0.5);
+            animation: componentGlow 3s ease-in-out infinite 1s;
+        }
+
+        .smd-diode {
+            position: absolute;
+            width: 14px;
+            height: 16px;
+            background: linear-gradient(180deg, 
+                rgba(255, 50, 50, 0.9), 
+                rgba(200, 30, 30, 0.95));
+            border-radius: 2px 2px 4px 4px;
+            box-shadow: 0 0 10px rgba(255, 50, 50, 0.6);
+            animation: componentGlow 3s ease-in-out infinite 1.5s;
+        }
+
+        .smd-diode::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: linear-gradient(180deg, 
+                rgba(255, 100, 100, 0.3), 
+                transparent);
+            border-radius: 1px;
+        }
+
+        /* Curved trace segments */
+        .circuit-trace.curve {
+            border-radius: 20px;
+            box-shadow: 
+                0 0 15px rgba(0, 255, 65, 0.8),
+                0 2px 4px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        /* Complex routing paths */
+        .trace-main {
+            top: 25%;
+            left: 15%;
+            width: 70%;
+            transform: rotate(3deg);
+        }
+
+        .trace-power {
+            top: 45%;
+            left: 20%;
+            width: 60%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--terminal-green), rgba(57, 255, 20, 0.9), var(--terminal-green));
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.6);
+        }
+
+        .trace-data {
+            bottom: 35%;
+            left: 25%;
+            width: 50%;
+            transform: rotate(-5deg);
+        }
+
+        .trace-clock {
+            top: 65%;
+            right: 15%;
+            width: 40%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyber-orange), rgba(255, 107, 53, 0.9), var(--cyber-orange));
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Curved connection traces */
+        .trace-curve-1 {
+            top: 30%;
+            left: 45%;
+            width: 30%;
+            height: 4px;
+            border-radius: 15px 15px 0 0;
+            transform: rotate(-15deg);
+        }
+
+        .trace-curve-2 {
+            bottom: 40%;
+            right: 35%;
+            width: 30%;
+            height: 4px;
+            border-radius: 0 0 15px 15px;
+            transform: rotate(20deg);
+        }
+
+        .trace-curve-3 {
+            top: 55%;
+            left: 30%;
+            width: 25%;
+            height: 4px;
+            border-radius: 12px;
+            transform: rotate(45deg);
+        }
+
+        /* Via connection points on traces */
+        .circuit-trace::before,
+        .circuit-trace::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: 
+                radial-gradient(circle, 
+                    var(--chip-green) 0%, 
+                    var(--chip-green) 40%, 
+                    rgba(0, 150, 50, 0.8) 60%,
+                    rgba(0, 100, 40, 0.6) 100%);
+            border: 2px solid rgba(0, 80, 30, 0.8);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px rgba(0, 255, 65, 0.7),
+                inset 0 0 5px rgba(0, 0, 0, 0.5),
+                inset 0 -2px 3px rgba(0, 0, 0, 0.3);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .circuit-trace::before {
+            left: 15%;
+        }
+
+        .circuit-trace::after {
+            right: 15%;
+        }
+
+        /* Additional via points for complex routing */
+        .via-point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, var(--chip-green), rgba(0, 150, 50, 0.8));
+            border: 2px solid rgba(0, 80, 30, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+            z-index: 4;
+            animation: viaPulse 2s ease-in-out infinite;
+        }
+
+        .via-point:nth-child(odd) { animation-delay: 0s; }
+        .via-point:nth-child(even) { animation-delay: 1s; }
+
+        @keyframes viaPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(0, 255, 65, 0.6); }
+            50% { transform: scale(1.2); box-shadow: 0 0 15px rgba(0, 255, 65, 0.9); }
+        }
+
+
+        /* Main MCU/CPU chip in center */
+        .circuit-board::before {
+            content: 'MCU\AARM\ACortex-M4';
+            white-space: pre;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 20, 0.95)),
+                radial-gradient(circle at 30% 30%, rgba(0, 255, 65, 0.1), transparent);
+            border: 2px solid var(--chip-green);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 65, 0.5),
+                inset 0 0 20px rgba(0, 0, 0, 0.8),
+                0 4px 8px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--chip-green);
+            text-align: center;
+            line-height: 1.6;
+            letter-spacing: 1px;
+            animation: chipPulse 3s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        /* Chip pins around MCU */
+        .circuit-board::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 156px;
+            height: 156px;
+            background-image:
+                /* Top pins */
+                repeating-linear-gradient(
+                    90deg, 
+                    transparent, 
+                    transparent 6px, 
+                    var(--chip-green) 6px, 
+                    var(--chip-green) 8px,
+                    transparent 8px,
+                    transparent 10px
+                ),
+                /* Bottom pins */
+                repeating-linear-gradient(
+                    90deg, 
+                    transparent, 
+                    transparent 6px, 
+                    var(--chip-green) 6px, 
+                    var(--chip-green) 8px,
+                    transparent 8px,
+                    transparent 10px
+                ),
+                /* Left pins */
+                repeating-linear-gradient(
+                    0deg, 
+                    transparent, 
+                    transparent 6px, 
+                    var(--chip-green) 6px, 
+                    var(--chip-green) 8px,
+                    transparent 8px,
+                    transparent 10px
+                ),
+                /* Right pins */
+                repeating-linear-gradient(
+                    0deg, 
+                    transparent, 
+                    transparent 6px, 
+                    var(--chip-green) 6px, 
+                    var(--chip-green) 8px,
+                    transparent 8px,
+                    transparent 10px
+                );
+            background-size: 156px 4px, 156px 4px, 4px 156px, 4px 156px;
+            background-position: 
+                center calc(0% - 8px), 
+                center calc(100% + 8px), 
+                calc(0% - 8px) center, 
+                calc(100% + 8px) center;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 3px var(--chip-green));
+            z-index: 9;
+        }
+
+        @keyframes chipPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(0, 255, 65, 0.5),
+                    inset 0 0 20px rgba(0, 0, 0, 0.8),
+                    0 4px 8px rgba(0, 0, 0, 0.6);
+            }
+            50% {
+                box-shadow: 
+                    0 0 50px rgba(0, 255, 65, 0.8),
+                    inset 0 0 30px rgba(0, 255, 65, 0.2),
+                    0 4px 12px rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        .circuit-node {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7px;
+            font-family: 'Courier New', monospace;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        /* Electrolytic Capacitor - top left */
+        .circuit-node:nth-child(1) {
+            top: 15%;
+            left: 20%;
+            width: 24px;
+            height: 32px;
+            background: 
+                linear-gradient(180deg, 
+                    rgba(255, 186, 8, 0.9), 
+                    rgba(200, 150, 0, 0.95));
+            border-radius: 12px 12px 6px 6px;
+            box-shadow: 
+                0 0 15px rgba(255, 186, 8, 0.6),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.4),
+                0 3px 6px rgba(0, 0, 0, 0.5);
+            animation: componentGlow 3s ease-in-out infinite;
+        }
+
+        .circuit-node:nth-child(1)::before {
+            content: '100μF';
+            position: absolute;
+            bottom: 2px;
+            font-size: 6px;
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .circuit-node:nth-child(1)::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Small IC chip - top right */
+        .circuit-node:nth-child(2) {
+            top: 18%;
+            right: 18%;
+            width: 40px;
+            height: 28px;
+            background: 
+                linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(10, 10, 10, 0.98));
+            border: 1px solid var(--chip-green);
+            border-radius: 2px;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 65, 0.4),
+                inset 0 0 10px rgba(0, 0, 0, 0.7),
+                0 2px 5px rgba(0, 0, 0, 0.6);
+            animation: componentGlow 3s ease-in-out infinite 0.5s;
+        }
+
+        .circuit-node:nth-child(2)::before {
+            content: 'FLASH\A8MB';
+            white-space: pre;
+            text-align: center;
+            line-height: 1.3;
+            font-size: 6px;
+            color: var(--chip-green);
+        }
+
+        /* Create pins for small IC */
+        .circuit-node:nth-child(2)::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 3px, var(--chip-green) 3px, var(--chip-green) 4px, transparent 4px, transparent 6px),
+                repeating-linear-gradient(90deg, transparent, transparent 3px, var(--chip-green) 3px, var(--chip-green) 4px, transparent 4px, transparent 6px);
+            background-size: 40px 2px;
+            background-position: center -2px, center calc(100% + 2px);
+            background-repeat: no-repeat;
+        }
+
+        /* Ceramic Capacitor - bottom left */
+        .circuit-node:nth-child(3) {
+            bottom: 22%;
+            left: 18%;
+            width: 18px;
+            height: 12px;
+            background: linear-gradient(90deg, rgba(150, 100, 50, 0.9), rgba(180, 130, 70, 0.9));
+            border-radius: 2px;
+            box-shadow: 
+                0 0 10px rgba(255, 186, 8, 0.4),
+                0 2px 4px rgba(0, 0, 0, 0.5);
+            animation: componentGlow 3s ease-in-out infinite 1s;
+        }
+
+        .circuit-node:nth-child(3)::before {
+            content: '10nF';
+            font-size: 5px;
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* SMD Resistor - bottom right */
+        .circuit-node:nth-child(4) {
+            bottom: 25%;
+            right: 22%;
+            width: 20px;
+            height: 10px;
+            background: 
+                linear-gradient(90deg, 
+                    rgba(100, 100, 100, 0.9) 0%, 
+                    rgba(50, 50, 50, 0.95) 20%,
+                    rgba(50, 50, 50, 0.95) 80%,
+                    rgba(100, 100, 100, 0.9) 100%);
+            border-radius: 1px;
+            box-shadow: 
+                0 0 8px rgba(200, 200, 200, 0.3),
+                0 1px 3px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: componentGlow 3s ease-in-out infinite 1.5s;
+        }
+
+        .circuit-node:nth-child(4)::before {
+            content: '10kΩ';
+            font-size: 5px;
+            color: rgba(255, 255, 255, 0.9);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Silver contact pads on resistor ends */
+        .circuit-node:nth-child(4)::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(90deg, 
+                    rgba(200, 200, 200, 0.8) 0%, 
+                    transparent 25%, 
+                    transparent 75%, 
+                    rgba(200, 200, 200, 0.8) 100%);
+        }
+
+        @keyframes componentGlow {
+            0%, 100% { 
+                filter: brightness(1);
+            }
+            50% { 
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 15px var(--chip-green);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 25px var(--chip-green);
+            }
+        }
+
+        .circuit-line {
+            position: absolute;
+            background: linear-gradient(90deg, 
+                var(--chip-green), 
+                rgba(0, 255, 65, 0.95),
+                var(--chip-green));
+            height: 4px;
+            box-shadow: 
+                0 0 12px rgba(0, 255, 65, 0.6),
+                0 2px 4px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            z-index: 3;
+        }
+
+        .circuit-line.line1 {
+            top: 30%;
+            left: 25%;
+            width: 50%;
+            transform: rotate(5deg);
+            animation: traceFlow 4s ease-in-out infinite;
+        }
+
+        .circuit-line.line2 {
+            top: 65%;
+            left: 20%;
+            width: 58%;
+            transform: rotate(-8deg);
+            animation: traceFlow 4s ease-in-out infinite 0.8s;
+        }
+
+        @keyframes traceFlow {
+            0%, 100% { 
+                opacity: 0.7;
+                box-shadow: 
+                    0 0 12px rgba(0, 255, 65, 0.6),
+                    0 2px 4px rgba(0, 0, 0, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 65, 0.9),
+                    0 2px 6px rgba(0, 0, 0, 0.5),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        /* Via connection points on traces */
+        .circuit-line::before,
+        .circuit-line::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: 
+                radial-gradient(circle, 
+                    var(--chip-green) 0%, 
+                    var(--chip-green) 40%, 
+                    rgba(0, 150, 50, 0.8) 60%,
+                    rgba(0, 100, 40, 0.6) 100%);
+            border: 2px solid rgba(0, 80, 30, 0.8);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px rgba(0, 255, 65, 0.7),
+                inset 0 0 5px rgba(0, 0, 0, 0.5),
+                inset 0 -2px 3px rgba(0, 0, 0, 0.3);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .circuit-line::before {
+            left: 15%;
+        }
+
+        .circuit-line::after {
+            right: 15%;
+        }
+
+
+        /* Skills Section */
+        .skills {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, transparent, rgba(26, 20, 35, 0.3));
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--chip-green), var(--terminal-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(26, 20, 35, 0.9), rgba(45, 38, 53, 0.7));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 5px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terminal-green), var(--chip-green));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--chip-green);
+            box-shadow: 0 10px 40px rgba(0, 255, 65, 0.25);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--chip-green);
+            filter: drop-shadow(0 0 10px var(--chip-green));
+        }
+
+        .skill-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--terminal-green);
+        }
+
+        .skill-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 3px;
+            font-size: 0.85rem;
+            color: var(--chip-green);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(26, 20, 35, 0.95), rgba(45, 38, 53, 0.8));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 65, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--chip-green);
+            box-shadow: 0 15px 50px rgba(0, 255, 65, 0.25);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--dark-gray), var(--mid-gray));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--chip-green);
+            border-bottom: 2px solid var(--terminal-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.3), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .project-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--terminal-green);
+        }
+
+        .project-content p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            padding: 0.4rem 1rem;
+            background: rgba(255, 107, 53, 0.15);
+            border: 1px solid var(--cyber-orange);
+            border-radius: 3px;
+            font-size: 0.9rem;
+            color: var(--cyber-orange);
+            font-weight: 500;
+        }
+
+        .project-link {
+            color: var(--chip-green);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            text-shadow: 0 0 10px var(--chip-green);
+            gap: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, transparent, rgba(26, 20, 35, 0.3));
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--terminal-green);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(26, 20, 35, 0.7);
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--chip-green);
+            box-shadow: 0 5px 20px rgba(0, 255, 65, 0.15);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--chip-green);
+            filter: drop-shadow(0 0 8px var(--chip-green));
+        }
+
+        .contact-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--terminal-green);
+        }
+
+        .contact-details p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-form {
+            background: rgba(26, 20, 35, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 5px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .chip {
+    position: absolute;
+    background: linear-gradient(135deg,#111,#222);
+    border: 1px solid var(--chip-green);
+    box-shadow: 0 0 20px rgba(0,255,65,0.5);
+    color: var(--chip-green);
+    font-size: 9px;
+    font-family: 'Orbitron', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Main MCU */
+.main-mcu {
+    width: 120px;
+    height: 120px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+/* Flash */
+.flash {
+    width: 70px;
+    height: 40px;
+    top: 18%;
+    right: 18%;
+}
+
+/* Regulator */
+.regulator {
+    width: 50px;
+    height: 30px;
+    top: 20%;
+    left: 15%;
+}
+
+/* Sensor */
+.sensor {
+    width: 45px;
+    height: 45px;
+    bottom: 22%;
+    right: 20%;
+}
+
+/* Crystal */
+.crystal {
+    width: 40px;
+    height: 20px;
+    bottom: 18%;
+    left: 25%;
+}
+.trace {
+    position: absolute;
+    background: linear-gradient(90deg, #00ff41, #39ff14);
+    height: 4px;
+    box-shadow: 0 0 12px rgba(0,255,65,0.7);
+}
+.trace::before,
+.trace::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle,#00ff41,#006622);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.trace::before { left: -4px; }
+.trace::after { right: -4px; }
+
+
+/* Routed paths */
+.t1 {
+    top: 35%;
+    left: 20%;
+    width: 30%;
+}
+
+.t2 {
+    top: 35%;
+    left: 50%;
+    width: 20%;
+    transform: rotate(90deg);
+}
+
+.t3 {
+    bottom: 30%;
+    left: 30%;
+    width: 40%;
+    transform: rotate(-15deg);
+}
+
+.t4 {
+    top: 60%;
+    right: 18%;
+    width: 25%;
+    transform: rotate(110deg);
+}
+
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--chip-green);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(13, 2, 8, 0.8);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 3px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--chip-green);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.25);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--chip-green);
+            color: var(--deep-black);
+            border: none;
+            border-radius: 3px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 255, 65, 0.3);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 5px 30px rgba(0, 255, 65, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 65, 0.3);
+            background: rgba(13, 2, 8, 0.9);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--chip-green);
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            filter: drop-shadow(0 5px 15px var(--chip-green));
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .glow-line {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="circuit-bg"></div>
+    <div class="glow-line"></div>
+    <div class="glow-line"></div>
+    <div class="glow-line"></div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">FW·DEV</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>EMBEDDED FIRMWARE DEVELOPER</h1>
+                    <div class="name">AKASH ROMMALA</div>
+                    <div class="subtitle">Crafting Low-Level Code That Powers Hardware</div>
+                    <p>Expert in bare-metal programming, RTOS implementation, device drivers, and bootloader development. Transforming hardware potential into intelligent, efficient firmware solutions with precision and performance.</p>
+                    <div class="cta-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="circuit-board">
+                        <!-- Structured circuit traces connecting chips -->
+                        <!-- Power distribution network -->
+                        <div class="circuit-trace power-rail-vcc" style="top: 10%; left: 5%; width: 90%; height: 6px; background: linear-gradient(90deg, var(--terminal-green), rgba(57, 255, 20, 0.9), var(--terminal-green)); box-shadow: 0 0 20px rgba(57, 255, 20, 0.6);"></div>
+                        <div class="circuit-trace power-rail-gnd" style="bottom: 10%; left: 5%; width: 90%; height: 6px; background: linear-gradient(90deg, #333, #111, #333); box-shadow: 0 0 15px rgba(50, 50, 50, 0.5);"></div>
+                        
+                        <!-- Main data bus traces -->
+                        <div class="circuit-trace data-bus-horz" style="top: 50%; left: 10%; width: 80%; height: 4px;"></div>
+                        <div class="circuit-trace data-bus-vert" style="top: 20%; left: 50%; width: 4px; height: 60%;"></div>
+                        
+                        <!-- Chip interconnect traces -->
+                        <!-- MCU to Flash -->
+                        <div class="circuit-trace curve" style="top: 45%; left: 55%; width: 25%; height: 4px; border-radius: 15px; transform: rotate(-20deg);"></div>
+                        <!-- MCU to Sensor -->
+                        <div class="circuit-trace curve" style="top: 55%; right: 55%; width: 25%; height: 4px; border-radius: 15px; transform: rotate(20deg);"></div>
+                        <!-- MCU to ADC/DAC -->
+                        <div class="circuit-trace" style="top: 65%; left: 40%; width: 20%; height: 4px;"></div>
+                        <!-- Power Management connections -->
+                        <div class="circuit-trace" style="top: 35%; left: 15%; width: 15%; height: 4px;"></div>
+                        <div class="circuit-trace" style="top: 35%; right: 15%; width: 15%; height: 4px;"></div>
+                        
+                        <!-- Clock distribution -->
+                        <div class="circuit-trace" style="top: 25%; left: 45%; width: 10%; height: 3px; background: linear-gradient(90deg, var(--cyber-orange), rgba(255, 107, 53, 0.9), var(--cyber-orange)); box-shadow: 0 0 15px rgba(255, 107, 53, 0.6);"></div>
+                        
+                        <!-- Via connection points at strategic locations -->
+                        <!-- Power distribution vias -->
+                        <div class="via-point" style="top: 12%; left: 20%;"></div>
+                        <div class="via-point" style="top: 12%; left: 50%;"></div>
+                        <div class="via-point" style="top: 12%; left: 80%;"></div>
+                        <div class="via-point" style="bottom: 12%; left: 20%;"></div>
+                        <div class="via-point" style="bottom: 12%; left: 50%;"></div>
+                        <div class="via-point" style="bottom: 12%; left: 80%;"></div>
+                        
+                        <!-- Data bus vias -->
+                        <div class="via-point" style="top: 52%; left: 20%;"></div>
+                        <div class="via-point" style="top: 52%; left: 50%;"></div>
+                        <div class="via-point" style="top: 52%; left: 80%;"></div>
+                        <div class="via-point" style="top: 22%; left: 52%;"></div>
+                        <div class="via-point" style="top: 50%; left: 52%;"></div>
+                        <div class="via-point" style="bottom: 22%; left: 52%;"></div>
+                        
+                        <!-- Chip connection vias -->
+                        <div class="via-point" style="top: 48%; left: 58%;"></div>
+                        <div class="via-point" style="top: 58%; right: 58%;"></div>
+                        <div class="via-point" style="top: 68%; left: 45%;"></div>
+                        <div class="via-point" style="top: 38%; left: 22%;"></div>
+                        <div class="via-point" style="top: 38%; right: 22%;"></div>
+
+                        <!-- Original circuit nodes (repositioned for spacing) -->
+                        <div class="circuit-node" style="top: 15%; left: 25%;"></div>
+                        <div class="circuit-node" style="top: 18%; right: 25%;"></div>
+                        <div class="circuit-node" style="bottom: 22%; left: 25%;"></div>
+                        <div class="circuit-node" style="bottom: 25%; right: 25%;"></div>
+                        <div class="circuit-line line1" style="top: 35%; left: 30%; width: 40%;"></div>
+                        <div class="circuit-line line2" style="top: 70%; left: 25%; width: 50%;"></div>
+
+                        <!-- Enhanced chip components (spaced out) -->
+                        <div class="chip main-mcu" style="width: 140px; height: 140px; top: 40%; left: 40%;">MCU</div>
+                        <div class="chip flash" style="width: 80px; height: 45px; top: 15%; right: 15%;">FLASH</div>
+                        <div class="chip regulator" style="width: 60px; height: 35px; top: 20%; left: 10%;">REG</div>
+                        <div class="chip sensor" style="width: 50px; height: 50px; bottom: 20%; right: 15%;">IMU</div>
+                        <div class="chip crystal" style="width: 45px; height: 25px; top: 75%; left: 20%;">XTAL</div>
+                        <div class="chip power-mgmt" style="width: 70px; height: 40px; bottom: 15%; left: 10%;">PMIC</div>
+                        <div class="chip eeprom" style="width: 60px; height: 40px; top: 15%; left: 15%;">EEPROM</div>
+                        <div class="chip op-amp" style="width: 50px; height: 50px; bottom: 15%; right: 15%;">OPAMP</div>
+                        <div class="chip adc" style="width: 55px; height: 35px; top: 70%; left: 35%;">ADC</div>
+                        <div class="chip dac" style="width: 55px; height: 35px; top: 70%; right: 35%;">DAC</div>
+                        <div class="chip level-shifter" style="width: 45px; height: 30px; bottom: 70%; left: 20%;">LS</div>
+                        <div class="chip mosfet-driver" style="width: 60px; height: 40px; bottom: 70%; right: 20%;">DRV</div>
+                        <div class="chip voltage-ref" style="width: 40px; height: 30px; top: 25%; right: 45%;">REF</div>
+
+                        <!-- Additional trace connections (reorganized) -->
+                        <div class="trace t1" style="top: 40%; left: 25%; width: 20%;"></div>
+                        <div class="trace t2" style="top: 40%; right: 25%; width: 20%;"></div>
+                        <div class="trace t3" style="bottom: 40%; left: 25%; width: 20%;"></div>
+                        <div class="trace t4" style="bottom: 40%; right: 25%; width: 20%;"></div>
+
+                        <!-- Additional SMD components (spaced around chips) -->
+                        <!-- Power supply filtering near regulators -->
+                        <div class="smd-capacitor" style="top: 25%; left: 8%;"></div>
+                        <div class="smd-capacitor" style="top: 25%; left: 12%;"></div>
+                        <div class="smd-inductor" style="top: 30%; left: 10%;"></div>
+                        
+                        <!-- MCU decoupling capacitors -->
+                        <div class="smd-capacitor" style="top: 45%; left: 35%;"></div>
+                        <div class="smd-capacitor" style="top: 45%; right: 35%;"></div>
+                        <div class="smd-capacitor" style="bottom: 45%; left: 35%;"></div>
+                        <div class="smd-capacitor" style="bottom: 45%; right: 35%;"></div>
+                        
+                        <!-- Signal conditioning near ADC/DAC -->
+                        <div class="smd-resistor" style="top: 75%; left: 40%;"></div>
+                        <div class="smd-resistor" style="top: 75%; right: 40%;"></div>
+                        <div class="smd-capacitor" style="top: 78%; left: 40%;"></div>
+                        <div class="smd-capacitor" style="top: 78%; right: 40%;"></div>
+                        
+                        <!-- Protection diodes -->
+                        <div class="smd-diode" style="bottom: 25%; left: 8%;"></div>
+                        <div class="smd-diode" style="bottom: 25%; right: 8%;"></div>
+
+                        <!-- Additional via points for complex routing -->
+                        <div class="via-point" style="top: 20%; left: 70%;"></div>
+                        <div class="via-point" style="top: 80%; right: 70%;"></div>
+                        <div class="via-point" style="bottom: 20%; left: 70%;"></div>
+                        <div class="via-point" style="bottom: 80%; right: 70%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Core Expertise</h2>
+            <p class="section-subtitle">Comprehensive embedded systems and firmware development capabilities</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Firmware Development</h3>
+                    <p>Low-level programming, bare-metal development, bootloader design, and device driver implementation for microcontrollers.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C/C++</span>
+                        <span class="skill-tag">Assembly</span>
+                        <span class="skill-tag">HAL</span>
+                        <span class="skill-tag">Bare-metal</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Real-Time Systems</h3>
+                    <p>RTOS implementation, task scheduling, inter-process communication, and deterministic system design.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">FreeRTOS</span>
+                        <span class="skill-tag">Zephyr</span>
+                        <span class="skill-tag">ThreadX</span>
+                        <span class="skill-tag">QNX</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Microcontroller Platforms</h3>
+                    <p>Expert in ARM Cortex-M, AVR, ESP32, and STM32 families with peripheral configuration and optimization.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">STM32</span>
+                        <span class="skill-tag">ESP32</span>
+                        <span class="skill-tag">ARM</span>
+                        <span class="skill-tag">PIC</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📡</div>
+                    <h3>Communication Protocols</h3>
+                    <p>Implementation of serial, wireless, and fieldbus protocols for embedded device communication.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SPI</span>
+                        <span class="skill-tag">I2C</span>
+                        <span class="skill-tag">UART</span>
+                        <span class="skill-tag">CAN</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🐛</div>
+                    <h3>Debugging & Testing</h3>
+                    <p>Hardware debugging with JTAG/SWD, logic analyzers, oscilloscopes, and automated firmware testing.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JTAG</span>
+                        <span class="skill-tag">GDB</span>
+                        <span class="skill-tag">Unit Test</span>
+                        <span class="skill-tag">OpenOCD</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔋</div>
+                    <h3>Power Optimization</h3>
+                    <p>Low-power design techniques, sleep modes, dynamic voltage scaling, and battery-operated system optimization.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Sleep Modes</span>
+                        <span class="skill-tag">DMA</span>
+                        <span class="skill-tag">Clock Gating</span>
+                        <span class="skill-tag">DVS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Recent embedded systems projects and firmware solutions</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">📟</div>
+                    <div class="project-content">
+                        <h3>IoT Sensor Node Platform</h3>
+                        <p>Ultra-low power wireless sensor node with FreeRTOS, achieving 5+ year battery life. Features OTA updates, edge processing, and mesh networking.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">ESP32</span>
+                            <span class="tech-badge">FreeRTOS</span>
+                            <span class="tech-badge">LoRa</span>
+                            <span class="tech-badge">Low Power</span>
+                        </div>
+                        <a href="#" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🚀</div>
+                    <div class="project-content">
+                        <h3>Secure Bootloader System</h3>
+                        <p>Custom bootloader with cryptographic firmware verification, rollback protection, and fail-safe recovery mechanisms for mission-critical systems.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">ARM Cortex-M</span>
+                            <span class="tech-badge">Crypto</span>
+                            <span class="tech-badge">Flash Management</span>
+                            <span class="tech-badge">OTA</span>
+                        </div>
+                        <a href="#" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🏥</div>
+                    <div class="project-content">
+                        <h3>Medical Device Controller</h3>
+                        <p>Real-time patient monitoring system with FreeRTOS, meeting IEC 62304 standards. Features fail-safe operation and deterministic response times.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">FreeRTOS</span>
+                            <span class="tech-badge">Safety Critical</span>
+                            <span class="tech-badge">IEC 62304</span>
+                            <span class="tech-badge">STM32</span>
+                        </div>
+                        <a href="#" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🚗</div>
+                    <div class="project-content">
+                        <h3>Automotive CAN Bus Gateway</h3>
+                        <p>Multi-protocol vehicle communication gateway with CAN, LIN, and FlexRay support. Real-time message routing and diagnostics interface.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">CAN Bus</span>
+                            <span class="tech-badge">LIN</span>
+                            <span class="tech-badge">Automotive</span>
+                            <span class="tech-badge">Real-time</span>
+                        </div>
+                        <a href="#" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">⚡</div>
+                    <div class="project-content">
+                        <h3>BLDC Motor Control Firmware</h3>
+                        <p>High-performance brushless DC motor controller with field-oriented control, sensorless operation, and real-time telemetry.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">FOC</span>
+                            <span class="tech-badge">PWM</span>
+                            <span class="tech-badge">Sensorless</span>
+                            <span class="tech-badge">Real-time</span>
+                        </div>
+                        <a href="#" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🔌</div>
+                    <div class="project-content">
+                        <h3>USB Device Stack Implementation</h3>
+                        <p>Custom USB device implementation supporting HID, CDC, and MSC classes with plug-and-play functionality and low latency transfers.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">USB</span>
+                            <span class="tech-badge">Device Driver</span>
+                            <span class="tech-badge">HID/CDC</span>
+                            <span class="tech-badge">DMA</span>
+                        </div>
+                        <a href="#" class="project-link">View Details →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="section-subtitle">Ready to collaborate on your next embedded systems project</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>engineer@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Silicon Valley, CA</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-details">
+                            <h4>Availability</h4>
+                            <p>Open for consulting & projects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" title="LinkedIn">💼</a>
+                <a href="#" title="GitHub">💻</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="ResearchGate">📄</a>
+            </div>
+            <p>&copy; 2026 Embedded Firmware Developer Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
